@@ -32,6 +32,10 @@ a{color:#fff;text-decoration:none}
 .del{background:#ff4444;color:#fff;border:0;padding:6px 10px;border-radius:8px;margin-top:8px}
 .addr{background:#1c1c1c;border-radius:16px;padding:16px;margin-top:14px;text-align:center;line-height:1.7}
 .addr b{color:#f5c518}
+.item{background:#1c1c1c;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.item b{font-size:14px}.item small{color:#aaa;display:block;margin-top:4px}
+.price{background:#f5c518;color:#000;font-weight:bold;padding:6px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
+.section-title{margin:18px 0 10px;font-size:17px}
 #splash{text-align:center;padding-top:140px}
 #splash h1{font-size:42px}#splash h1 span{color:#f5c518}
 #splash p{color:#aaa;margin:10px 0}#splash b{color:#f5c518;font-size:20px}
@@ -57,7 +61,7 @@ a{color:#fff;text-decoration:none}
   </div>
   <h3 style="margin-bottom:10px">خدماتنا</h3>
   <div class="grid">
-    <div class="card" onclick="selectService('غسيل سيارات')">🧼<b>غسيل سيارات</b><small>غسيل شامل</small></div>
+    <div class="card" onclick="show('services')">🧼<b>غسيل سيارات</b><small>8 بنود بالأسعار</small></div>
     <div class="card" onclick="selectService('فحص بالكمبيوتر')">💻<b>فحص بالكمبيوتر</b><small>كشف كامل</small></div>
     <div class="card" onclick="selectService('تلميع السيارة')">✨<b>تلميع السيارة</b><small>تلميع كامل</small></div>
   </div>
@@ -75,16 +79,38 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <div id="services" class="screen">
-  <h2>خدماتنا</h2><p style="color:#aaa;margin:8px 0">3 خدمات بس، باحتراف</p>
-  <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('غسيل سيارات')">🧼 <b>غسيل سيارات</b><br><small>غسيل خارجي + داخلي + تعطير</small></div>
-  <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('فحص بالكمبيوتر')">💻 <b>فحص بالكمبيوتر</b><br><small>فحص كمبيوتر كامل للسيارة وتقرير</small></div>
-  <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('تلميع السيارة')">✨ <b>تلميع السيارة</b><br><small>تلميع بودي وفوانيس</small></div>
+  <h2>خدماتنا</h2><p style="color:#aaa;margin:8px 0">دوس على أي بند عشان تحجزه</p>
+
+  <h3 class="section-title">🧼 غسيل السيارات</h3>
+  <div class="item" onclick="selectService('غسيل داخلي - 100 ج')"><div><b>1 - غسيل داخلي</b><small>سيارة عادية</small></div><span class="price">100 ج</span></div>
+  <div class="item" onclick="selectService('غسيل خارجي - سيارة عادية 100 ج / 7 راكب 125 ج')"><div><b>2 - غسيل خارجي</b><small>سيارة عادية 100 ج - 7 راكب 125 ج</small></div><span class="price">100 - 125 ج</span></div>
+  <div class="item" onclick="selectService('غسيل داخلي وخارجي - عادية 200 ج / 7 راكب 250 ج')"><div><b>3 - غسيل داخلي وخارجي</b><small>سيارة عادية 200 ج - 7 راكب 250 ج</small></div><span class="price">200 - 250 ج</span></div>
+  <div class="item" onclick="selectService('غسيل ماتور السيارة فوم أو كيماوي - 200 ج')"><div><b>4 - غسيل ماتور السيارة</b><small>فوم أو كيماوي</small></div><span class="price">200 ج</span></div>
+  <div class="item" onclick="selectService('غسيل شنطة السيارة - 50 ج')"><div><b>5 - غسيل شنطة السيارة</b><small>غسيل شنطة فقط</small></div><span class="price">50 ج</span></div>
+  <div class="item" onclick="selectService('غسيل كيماوي كامل - فرش قماش 2500 ج')"><div><b>6 - غسيل كيماوي كامل</b><small>فرش قماش</small></div><span class="price">2500 ج</span></div>
+  <div class="item" onclick="selectService('غسيل كيماوي كامل - فرش جلد 1800 ج')"><div><b>7 - غسيل كيماوي كامل</b><small>فرش جلد</small></div><span class="price">1800 ج</span></div>
+  <div class="item" onclick="selectService('غسيل عفشة مياه فقط - 100 ج')"><div><b>8 - غسيل عفشة</b><small>مياه فقط</small></div><span class="price">100 ج</span></div>
+
+  <h3 class="section-title">خدمات تانية</h3>
+  <div class="item" onclick="selectService('فحص بالكمبيوتر')"><div><b>💻 فحص بالكمبيوتر</b><small>فحص كمبيوتر كامل للسيارة وتقرير</small></div><span class="price">احجز</span></div>
+  <div class="item" onclick="selectService('تلميع السيارة')"><div><b>✨ تلميع السيارة</b><small>تلميع بودي وفوانيس</small></div><span class="price">احجز</span></div>
 </div>
 
 <div id="booking" class="screen">
   <h2>حجز موعد</h2><p style="color:#aaa;margin:8px 0">احجز موعدك بسهولة</p>
   <label>اختر الخدمة</label>
-  <select id="service"><option>غسيل سيارات</option><option>فحص بالكمبيوتر</option><option>تلميع السيارة</option></select>
+  <select id="service">
+    <option>غسيل داخلي - 100 ج</option>
+    <option>غسيل خارجي - سيارة عادية 100 ج / 7 راكب 125 ج</option>
+    <option>غسيل داخلي وخارجي - عادية 200 ج / 7 راكب 250 ج</option>
+    <option>غسيل ماتور السيارة فوم أو كيماوي - 200 ج</option>
+    <option>غسيل شنطة السيارة - 50 ج</option>
+    <option>غسيل كيماوي كامل - فرش قماش 2500 ج</option>
+    <option>غسيل كيماوي كامل - فرش جلد 1800 ج</option>
+    <option>غسيل عفشة مياه فقط - 100 ج</option>
+    <option>فحص بالكمبيوتر</option>
+    <option>تلميع السيارة</option>
+  </select>
   <label>الفرع</label><select><option>دمياط الجديدة - شارع 13 (أبو الخير) أمام سوبر ماركت المغارة</option></select>
   <label>اسمك</label><input id="name" placeholder="اكتب اسمك">
   <label>رقم الموبايل</label><input id="phone" placeholder="01xxxxxxxxx">
