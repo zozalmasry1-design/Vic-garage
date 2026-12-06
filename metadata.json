@@ -1,0 +1,6 @@
+{
+  "name": "Vic Garage",
+  "description": "تطبيق حجز خدمات غسيل وفحص وتلميع السيارات في جراج Vic Garage بدمياط الجديدة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

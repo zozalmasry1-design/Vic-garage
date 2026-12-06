@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">Vic Garage</string>
+    <string name="brand_vic">VIC</string>
+    <string name="brand_garage">GARAGE</string>
+    <string name="splash_tagline">غسيل - فحص - تلميع</string>
+    <string name="branch_damietta">دمياط الجديدة</string>
+    <string name="garage_phone">01012130914</string>
+    <string name="start_now">ابدأ الآن</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_services">خدماتنا</string>
+    <string name="nav_booking">حجز</string>
+    <string name="nav_orders">الحجوزات</string>
+
+    <string name="hero_title_line1">سيارتك تستحق</string>
+    <string name="hero_title_line2">الأفضل دائماً</string>
+    <string name="hero_subtitle">قائمة غسيل كاملة - فحص بالكمبيوتر - تلميع في دمياط الجديدة</string>
+    <string name="book_now">احجز الآن</string>
+
+    <string name="our_services">خدماتنا</string>
+    <string name="card_wash_title">غسيل سيارات</string>
+    <string name="card_wash_sub">8 بنود - اضغط للتفاصيل</string>
+    <string name="card_diag_title">فحص بالكمبيوتر</string>
+    <string name="card_diag_sub">كشف كامل</string>
+    <string name="card_polish_title">تلميع السيارة</string>
+    <string name="card_polish_sub">تلميع كامل</string>
+    <string name="card_orders_title">سجل الحجوزات</string>
+    <string name="card_orders_sub_format">%1$d حجز محفوظ</string>
+
+    <string name="call_us_anytime">كلمنا في أي وقت</string>
+    <string name="whatsapp_chat">واتساب</string>
+    <string name="call_action">اتصال</string>
+
+    <string name="services_wash_header">غسيل سيارات</string>
+    <string name="services_wash_sub">اختار البند اللي عايزه</string>
+    <string name="services_other_header">خدمات تانية</string>
+    <string name="ask_us_price">اسألنا</string>
+    <string name="currency_egp">ج</string>
+
+    <string name="booking_title">حجز موعد</string>
+    <string name="booking_subtitle">احجز موعدك بسهولة</string>
+    <string name="label_choose_service">اختر الخدمة</string>
+    <string name="label_car_type">نوع السيارة</string>
+    <string name="car_normal">عادية</string>
+    <string name="car_seven_seater">7 راكب</string>
+    <string name="price_ask_in_garage">السعر: اسألنا في الجراج / واتساب</string>
+    <string name="price_format">السعر: %1$d ج - %2$s</string>
+    <string name="label_branch">الفرع</string>
+    <string name="label_name">اسمك</string>
+    <string name="hint_name">اكتب اسمك</string>
+    <string name="label_phone">رقم الموبايل</string>
+    <string name="hint_phone">01xxxxxxxxx</string>
+    <string name="label_date">اليوم</string>
+    <string name="hint_date">اختر التاريخ</string>
+    <string name="label_time">الوقت</string>
+    <string name="hint_time">اختر الوقت</string>
+    <string name="confirm_booking">تأكيد الحجز</string>
+    <string name="default_customer_name">بدون اسم</string>
+    <string name="booking_saved_title">تم حفظ حجزك في التطبيق</string>
+    <string name="confirm_on_whatsapp">أكد الحجز على واتساب</string>
+
+    <string name="orders_title">الحجوزات</string>
+    <string name="orders_subtitle">كل الحجوزات اللي وصلت من التطبيق</string>
+    <string name="orders_count_format">عدد الحجوزات: %1$d</string>
+    <string name="orders_empty">لسه مفيش حجوزات</string>
+    <string name="orders_empty_tip">احجز غسيل أو فحص لسيارتك وهتلاقي كل مواعيدك محفوظة هنا.</string>
+    <string name="delete_one">حذف</string>
+    <string name="clear_all_bookings">مسح كل الحجوزات</string>
+    <string name="clear_dialog_title">مسح كل الحجوزات؟</string>
+    <string name="clear_dialog_message">هل أنت متأكد من مسح جميع الحجوزات المحفوظة؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="dialog_confirm">نعم، امسح الكل</string>
+    <string name="dialog_cancel">إلغاء</string>
+    <string name="dialog_ok">تم</string>
+
+    <string name="cd_hero_image">صورة تلميع وغسيل سيارة في جراج Vic Garage</string>
+    <string name="cd_splash_bg">خلفية جراج Vic Garage</string>
+    <string name="cd_call_garage">الاتصال بجراج Vic Garage</string>
+    <string name="cd_whatsapp_garage">مراسلة Vic Garage على واتساب</string>
+    <string name="cd_delete_booking">حذف الحجز</string>
+    <string name="error_no_dialer">لا يوجد تطبيق هاتف لفتح المكالمة</string>
+    <string name="error_no_whatsapp">تعذر فتح واتساب أو المتصفح</string>
+</resources>
