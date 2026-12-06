@@ -39,6 +39,7 @@ a{color:#fff;text-decoration:none}
 #splash{text-align:center;padding-top:140px}
 #splash h1{font-size:42px}#splash h1 span{color:#f5c518}
 #splash p{color:#aaa;margin:10px 0}#splash b{color:#f5c518;font-size:20px}
+.lockbox{background:#1c1c1c;padding:20px;border-radius:18px;text-align:center;margin-top:20px}
 </style>
 </head>
 <body>
@@ -80,7 +81,6 @@ a{color:#fff;text-decoration:none}
 
 <div id="services" class="screen">
   <h2>خدماتنا</h2><p style="color:#aaa;margin:8px 0">دوس على أي بند عشان تحجزه</p>
-
   <h3 class="section-title">🧼 غسيل السيارات</h3>
   <div class="item" onclick="selectService('غسيل داخلي - 100 ج')"><div><b>1 - غسيل داخلي</b><small>سيارة عادية</small></div><span class="price">100 ج</span></div>
   <div class="item" onclick="selectService('غسيل خارجي - سيارة عادية 100 ج / 7 راكب 125 ج')"><div><b>2 - غسيل خارجي</b><small>سيارة عادية 100 ج - 7 راكب 125 ج</small></div><span class="price">100 - 125 ج</span></div>
@@ -90,12 +90,10 @@ a{color:#fff;text-decoration:none}
   <div class="item" onclick="selectService('غسيل كيماوي كامل - فرش قماش 2500 ج')"><div><b>6 - غسيل كيماوي كامل</b><small>فرش قماش</small></div><span class="price">2500 ج</span></div>
   <div class="item" onclick="selectService('غسيل كيماوي كامل - فرش جلد 1800 ج')"><div><b>7 - غسيل كيماوي كامل</b><small>فرش جلد</small></div><span class="price">1800 ج</span></div>
   <div class="item" onclick="selectService('غسيل عفشة مياه فقط - 100 ج')"><div><b>8 - غسيل عفشة</b><small>مياه فقط</small></div><span class="price">100 ج</span></div>
-
   <h3 class="section-title">✨ تلميع السيارة</h3>
   <div class="item" onclick="selectService('تلميع 3 مراحل - 4000 ج')"><div><b>1 - تلميع 3 مراحل</b><small>طفي + كومباوند + بولش ألماني بولي توب</small></div><span class="price">4000 ج</span></div>
   <div class="item" onclick="selectService('تلميع مرحلتين - 3000 ج')"><div><b>2 - تلميع مرحلتين</b><small>كومباوند + بولش ألماني</small></div><span class="price">3000 ج</span></div>
   <div class="item" onclick="selectService('تلميع مرحلة واحدة بولش - 2500 ج')"><div><b>3 - تلميع مرحلة واحدة</b><small>بولش فقط</small></div><span class="price">2500 ج</span></div>
-
   <h3 class="section-title">خدمات تانية</h3>
   <div class="item" onclick="selectService('فحص بالكمبيوتر')"><div><b>💻 فحص بالكمبيوتر</b><small>فحص كمبيوتر كامل للسيارة وتقرير</small></div><span class="price">احجز</span></div>
 </div>
@@ -127,29 +125,51 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <div id="orders" class="screen">
-  <h2>📋 الحجوزات</h2>
-  <p style="color:#aaa;margin:8px 0">كل الحجوزات اللي وصلت من التطبيق</p>
-  <p id="count" style="color:#f5c518;font-weight:bold"></p>
-  <div id="list"></div>
-  <button class="btn" onclick="clearAll()" style="background:#333;color:#fff">مسح كل الحجوزات</button>
+  <h2>📋 الحجوزات - خاص بصاحب المحل فقط 🔒</h2>
+  <div id="lockArea" class="lockbox">
+    <div style="font-size:40px">🔒</div>
+    <p style="margin:10px 0">الصفحة دي للمدير فقط</p>
+    <label>اكتب الرقم السري</label>
+    <input id="passInput" type="password" placeholder="الرقم السري" inputmode="numeric">
+    <button class="btn" onclick="checkPass()">دخول</button>
+    <p style="color:#aaa;font-size:12px;margin-top:8px">لو انت زبون، ارجع للحجز من تحت</p>
+  </div>
+  <div id="ordersContent" style="display:none">
+    <p id="count" style="color:#f5c518;font-weight:bold;margin:10px 0"></p>
+    <div id="list"></div>
+    <button class="btn" onclick="clearAll()" style="background:#333;color:#fff">مسح كل الحجوزات</button>
+    <button class="btn" onclick="logoutAdmin()" style="background:#ff4444;color:#fff">قفل صفحة الحجوزات 🔒</button>
+  </div>
 </div>
 
 <div class="nav" id="nav" style="display:none">
   <button id="b-home" class="active" onclick="show('home')">🏠<br>الرئيسية</button>
   <button id="b-services" onclick="show('services')">🧰<br>خدماتنا</button>
   <button id="b-booking" onclick="show('booking')">📅<br>حجز</button>
-  <button id="b-orders" onclick="show('orders')">📋<br>الحجوزات</button>
+  <button id="b-orders" onclick="show('orders')">🔒<br>الحجوزات</button>
 </div>
 
 <script>
+const ADMIN_PASS = "500800123";
+let isAdmin = sessionStorage.getItem('vic_admin') === 'yes';
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   let btn=document.getElementById('b-'+id); if(btn) btn.classList.add('active');
-  if(id==='orders') render();
+  if(id==='orders'){ updateLockUI(); if(isAdmin) render(); }
   window.scrollTo(0,0);
 }
+function updateLockUI(){
+  if(isAdmin){ document.getElementById('lockArea').style.display='none'; document.getElementById('ordersContent').style.display='block'; }
+  else { document.getElementById('lockArea').style.display='block'; document.getElementById('ordersContent').style.display='none'; }
+}
+function checkPass(){
+  let p=document.getElementById('passInput').value;
+  if(p===ADMIN_PASS){ isAdmin=true; sessionStorage.setItem('vic_admin','yes'); updateLockUI(); render(); }
+  else { alert('الرقم السري غلط! الصفحة دي لصاحب المحل بس'); }
+}
+function logoutAdmin(){ isAdmin=false; sessionStorage.removeItem('vic_admin'); document.getElementById('passInput').value=''; updateLockUI(); show('home'); }
 function selectService(v){ document.getElementById('service').value=v; show('booking'); }
 function getBookings(){ try{ return JSON.parse(localStorage.getItem('vic_bookings')||'[]'); }catch(e){ return []; } }
 function saveBookings(a){ localStorage.setItem('vic_bookings', JSON.stringify(a)); }
@@ -164,20 +184,21 @@ function confirm(){
   saveBookings(arr);
   let msg='أهلا Vic Garage، أنا '+n+' عايز أحجز '+s+' يوم '+d+' الساعة '+t+' - رقمي '+ph;
   document.getElementById('done').style.display='block';
-  document.getElementById('done').innerHTML='✅ تم حفظ حجزك في التطبيق<br><small>وهيوصلنا كمان على الواتساب</small><br><a href="https://wa.me/201012130914?text='+encodeURIComponent(msg)+'" target="_blank"><button class="btn2">أكد الحجز على واتساب 💬</button></a><br><button class="btn" onclick="show(\'orders\')">شوف الحجوزات 📋</button>';
+  document.getElementById('done').innerHTML='✅ تم حفظ حجزك في التطبيق<br><small>وهيوصلنا كمان على الواتساب</small><br><a href="https://wa.me/201012130914?text='+encodeURIComponent(msg)+'" target="_blank"><button class="btn2">أكد الحجز على واتساب 💬</button></a>';
 }
 function render(){
+  if(!isAdmin) return;
   let arr=getBookings();
   document.getElementById('count').innerText = 'عدد الحجوزات: '+arr.length;
   let html='';
   if(arr.length===0) html='<div class="book">لسه مفيش حجوزات</div>';
   arr.forEach((b,i)=>{
-    html+='<div class="book"><b>'+b.service+'</b><br>👤 '+b.name+'<br>📞 <a href="tel:'+b.phone+'">'+b.phone+'</a> | <a href="https://wa.me/2'+b.phone+'" style="color:#25D366">واتساب</a><br>📅 '+b.date+' ⏰ '+b.time+'<br><small>'+b.at+'</small><br><button class="del" onclick="delOne('+i+')">حذف</button></div>';
+    html+='<div class="book"><b>'+b.service+'</b><br>👤 '+b.name+'<br>📞 <a href="tel:'+b.phone+'">'+b.phone+'</a> | <a href="https://wa.me/2'+b.phone+'" style="color:#25D366">واتساب</a><br>📅 '+b.date+' ⏰ '+b.time+'<br><small>'+b.at+'</small><br><button class="del" onclick="delOne('+i+')">حذف - للمدير فقط</button></div>';
   });
   document.getElementById('list').innerHTML=html;
 }
-function delOne(i){ let a=getBookings(); a.splice(i,1); saveBookings(a); render(); }
-function clearAll(){ if(confirm('تمسح كل الحجوزات؟')){ saveBookings([]); render(); } }
+function delOne(i){ if(!isAdmin){ alert('للمدير فقط'); return; } let a=getBookings(); a.splice(i,1); saveBookings(a); render(); }
+function clearAll(){ if(!isAdmin){ alert('للمدير فقط'); return; } if(confirm('تمسح كل الحجوزات؟')){ saveBookings([]); render(); } }
 </script>
 </body>
 </html>
