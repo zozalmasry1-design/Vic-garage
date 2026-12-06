@@ -9,15 +9,10 @@
 body{background:#0f0f0f;color:#fff;max-width:420px;margin:auto;min-height:100vh}
 .screen{display:none;padding:18px;padding-bottom:100px}
 .screen.active{display:block}
-.splash{background:#0f0f0f;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.splash h1{font-size:42px}.splash h1 span{color:#f5c518}
-.splash p{color:#aaa;margin-top:8px}
 .btn{background:#f5c518;color:#000;border:0;width:100%;padding:15px;border-radius:14px;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
 .btn2{background:#25D366;color:#fff;border:0;width:100%;padding:15px;border-radius:14px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;font-size:20px}.logo span{color:#f5c518}
 .hero{background:#1c1c1c;border-radius:18px;padding:18px;margin:16px 0}
-.hero h2{font-size:22px;line-height:1.4}.hero h2 span{color:#f5c518}
+.hero h2{font-size:22px}.hero h2 span{color:#f5c518}
 .hero p{color:#aaa;font-size:13px;margin:10px 0}
 .pill{background:#f5c518;color:#000;border:0;padding:10px 16px;border-radius:20px;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -35,18 +30,26 @@ a{color:#fff;text-decoration:none}
 .book{background:#1c1c1c;border-radius:16px;padding:14px;margin-bottom:10px;text-align:right}
 .book b{color:#f5c518}
 .del{background:#ff4444;color:#fff;border:0;padding:6px 10px;border-radius:8px;margin-top:8px}
+.addr{background:#1c1c1c;border-radius:16px;padding:16px;margin-top:14px;text-align:center;line-height:1.7}
+.addr b{color:#f5c518}
+#splash{text-align:center;padding-top:140px}
+#splash h1{font-size:42px}#splash h1 span{color:#f5c518}
+#splash p{color:#aaa;margin:10px 0}#splash b{color:#f5c518;font-size:20px}
 </style>
 </head>
 <body>
-<div id="splash" class="screen active splash">
-  <div style="font-size:60px">🚗</div>
+
+<div id="splash">
+  <div style="font-size:70px">🚗</div>
   <h1>VIC <span>GARAGE</span></h1>
-  <p>غسيل - فحص - تلميع<br>دمياط الجديدة</p>
-  <p style="color:#f5c518;margin-top:12px;font-weight:bold;direction:ltr">01012130914</p>
-  <button class="btn" onclick="show('home')">ابدأ الآن</button>
+  <p>غسيل - فحص - تلميع</p>
+  <p>دمياط الجديدة</p>
+  <p><b>01012130914</b></p>
+  <button class="btn" style="width:90%" onclick="document.getElementById('splash').style.display='none';document.getElementById('home').classList.add('active');document.getElementById('nav').style.display='flex'">ابدأ الآن</button>
 </div>
+
 <div id="home" class="screen">
-  <div class="top"><div class="logo">VIC <span>GARAGE</span></div><div>🔔 👤</div></div>
+  <div style="display:flex;justify-content:space-between"><div style="font-weight:bold;font-size:20px">VIC <span style="color:#f5c518">GARAGE</span></div><div>🔔 👤</div></div>
   <div class="hero">
     <h2>سيارتك تستحق<br><span>الأفضل دائماً</span></h2>
     <p>غسيل سيارات - فحص بالكمبيوتر - تلميع في دمياط الجديدة</p>
@@ -58,6 +61,11 @@ a{color:#fff;text-decoration:none}
     <div class="card" onclick="selectService('فحص بالكمبيوتر')">💻<b>فحص بالكمبيوتر</b><small>كشف كامل</small></div>
     <div class="card" onclick="selectService('تلميع السيارة')">✨<b>تلميع السيارة</b><small>تلميع كامل</small></div>
   </div>
+  <div class="addr">
+    <div>📍 <b>عنواننا</b></div>
+    دمياط الجديدة - شارع 13 (أبو الخير)<br>أمام سوبر ماركت المغارة<br>
+    <a href="https://www.google.com/maps/search/?api=1&query=دمياط+الجديدة+شارع+13+أبو+الخير+أمام+سوبر+ماركت+المغارة" target="_blank"><button class="btn" style="background:#fff">افتح الموقع على الخريطة 🗺️</button></a>
+  </div>
   <div class="callbox">
     <div>📞 كلمنا في أي وقت</div>
     <a href="tel:01012130914"><b>01012130914</b></a><br>
@@ -65,17 +73,19 @@ a{color:#fff;text-decoration:none}
     <a href="tel:01012130914"><button class="btn">اتصل الآن 📞</button></a>
   </div>
 </div>
+
 <div id="services" class="screen">
   <h2>خدماتنا</h2><p style="color:#aaa;margin:8px 0">3 خدمات بس، باحتراف</p>
   <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('غسيل سيارات')">🧼 <b>غسيل سيارات</b><br><small>غسيل خارجي + داخلي + تعطير</small></div>
   <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('فحص بالكمبيوتر')">💻 <b>فحص بالكمبيوتر</b><br><small>فحص كمبيوتر كامل للسيارة وتقرير</small></div>
   <div class="card" style="text-align:right;margin-bottom:10px" onclick="selectService('تلميع السيارة')">✨ <b>تلميع السيارة</b><br><small>تلميع بودي وفوانيس</small></div>
 </div>
+
 <div id="booking" class="screen">
   <h2>حجز موعد</h2><p style="color:#aaa;margin:8px 0">احجز موعدك بسهولة</p>
   <label>اختر الخدمة</label>
   <select id="service"><option>غسيل سيارات</option><option>فحص بالكمبيوتر</option><option>تلميع السيارة</option></select>
-  <label>الفرع</label><select><option>دمياط الجديدة</option></select>
+  <label>الفرع</label><select><option>دمياط الجديدة - شارع 13 (أبو الخير) أمام سوبر ماركت المغارة</option></select>
   <label>اسمك</label><input id="name" placeholder="اكتب اسمك">
   <label>رقم الموبايل</label><input id="phone" placeholder="01xxxxxxxxx">
   <label>اليوم</label><input id="date" type="date">
@@ -83,31 +93,33 @@ a{color:#fff;text-decoration:none}
   <button class="btn" onclick="confirm()">تأكيد الحجز</button>
   <div id="done" class="success" style="display:none"></div>
 </div>
+
 <div id="orders" class="screen">
   <h2>📋 الحجوزات</h2>
-  <p style="color:#aaa;margin:8px 0">كل الحجوزات اللي وصلت من الموقع</p>
+  <p style="color:#aaa;margin:8px 0">كل الحجوزات اللي وصلت من التطبيق</p>
   <p id="count" style="color:#f5c518;font-weight:bold"></p>
   <div id="list"></div>
   <button class="btn" onclick="clearAll()" style="background:#333;color:#fff">مسح كل الحجوزات</button>
 </div>
+
 <div class="nav" id="nav" style="display:none">
   <button id="b-home" class="active" onclick="show('home')">🏠<br>الرئيسية</button>
   <button id="b-services" onclick="show('services')">🧰<br>خدماتنا</button>
   <button id="b-booking" onclick="show('booking')">📅<br>حجز</button>
   <button id="b-orders" onclick="show('orders')">📋<br>الحجوزات</button>
 </div>
+
 <script>
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  document.getElementById('nav').style.display = id==='splash' ? 'none':'flex';
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   let btn=document.getElementById('b-'+id); if(btn) btn.classList.add('active');
   if(id==='orders') render();
   window.scrollTo(0,0);
 }
 function selectService(v){ document.getElementById('service').value=v; show('booking'); }
-function getBookings(){ return JSON.parse(localStorage.getItem('vic_bookings')||'[]'); }
+function getBookings(){ try{ return JSON.parse(localStorage.getItem('vic_bookings')||'[]'); }catch(e){ return []; } }
 function saveBookings(a){ localStorage.setItem('vic_bookings', JSON.stringify(a)); }
 function confirm(){
   let n=document.getElementById('name').value||'بدون اسم';
@@ -120,7 +132,7 @@ function confirm(){
   saveBookings(arr);
   let msg='أهلا Vic Garage، أنا '+n+' عايز أحجز '+s+' يوم '+d+' الساعة '+t+' - رقمي '+ph;
   document.getElementById('done').style.display='block';
-  document.getElementById('done').innerHTML='✅ تم حفظ حجزك<br><small>وهيوصلنا كمان على الواتساب</small><br><a href="https://wa.me/201012130914?text='+encodeURIComponent(msg)+'" target="_blank"><button class="btn2">أكد الحجز على واتساب 💬</button></a><br><button class="btn" onclick="show(\'orders\')">شوف الحجوزات 📋</button>';
+  document.getElementById('done').innerHTML='✅ تم حفظ حجزك في التطبيق<br><small>وهيوصلنا كمان على الواتساب</small><br><a href="https://wa.me/201012130914?text='+encodeURIComponent(msg)+'" target="_blank"><button class="btn2">أكد الحجز على واتساب 💬</button></a><br><button class="btn" onclick="show(\'orders\')">شوف الحجوزات 📋</button>';
 }
 function render(){
   let arr=getBookings();
@@ -128,7 +140,7 @@ function render(){
   let html='';
   if(arr.length===0) html='<div class="book">لسه مفيش حجوزات</div>';
   arr.forEach((b,i)=>{
-    html+='<div class="book"><b>'+b.service+'</b><br>👤 '+b.name+'<br>📞 <a href="tel:'+b.phone+'">'+b.phone+'</a><br>📅 '+b.date+' ⏰ '+b.time+'<br><small>'+b.at+'</small><br><button class="del" onclick="delOne('+i+')">حذف</button></div>';
+    html+='<div class="book"><b>'+b.service+'</b><br>👤 '+b.name+'<br>📞 <a href="tel:'+b.phone+'">'+b.phone+'</a> | <a href="https://wa.me/2'+b.phone+'" style="color:#25D366">واتساب</a><br>📅 '+b.date+' ⏰ '+b.time+'<br><small>'+b.at+'</small><br><button class="del" onclick="delOne('+i+')">حذف</button></div>';
   });
   document.getElementById('list').innerHTML=html;
 }
