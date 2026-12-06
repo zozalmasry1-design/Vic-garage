@@ -63,7 +63,7 @@ a{color:#fff;text-decoration:none}
   <div class="grid">
     <div class="card" onclick="show('services')">🧼<b>غسيل سيارات</b><small>8 بنود بالأسعار</small></div>
     <div class="card" onclick="selectService('فحص بالكمبيوتر')">💻<b>فحص بالكمبيوتر</b><small>كشف كامل</small></div>
-    <div class="card" onclick="selectService('تلميع السيارة')">✨<b>تلميع السيارة</b><small>تلميع كامل</small></div>
+    <div class="card" onclick="selectService('تلميع 3 مراحل - 4000 ج')">✨<b>تلميع السيارة</b><small>3 بنود بالأسعار</small></div>
   </div>
   <div class="addr">
     <div>📍 <b>عنواننا</b></div>
@@ -91,9 +91,13 @@ a{color:#fff;text-decoration:none}
   <div class="item" onclick="selectService('غسيل كيماوي كامل - فرش جلد 1800 ج')"><div><b>7 - غسيل كيماوي كامل</b><small>فرش جلد</small></div><span class="price">1800 ج</span></div>
   <div class="item" onclick="selectService('غسيل عفشة مياه فقط - 100 ج')"><div><b>8 - غسيل عفشة</b><small>مياه فقط</small></div><span class="price">100 ج</span></div>
 
+  <h3 class="section-title">✨ تلميع السيارة</h3>
+  <div class="item" onclick="selectService('تلميع 3 مراحل - 4000 ج')"><div><b>1 - تلميع 3 مراحل</b><small>طفي + كومباوند + بولش ألماني بولي توب</small></div><span class="price">4000 ج</span></div>
+  <div class="item" onclick="selectService('تلميع مرحلتين - 3000 ج')"><div><b>2 - تلميع مرحلتين</b><small>كومباوند + بولش ألماني</small></div><span class="price">3000 ج</span></div>
+  <div class="item" onclick="selectService('تلميع مرحلة واحدة بولش - 2500 ج')"><div><b>3 - تلميع مرحلة واحدة</b><small>بولش فقط</small></div><span class="price">2500 ج</span></div>
+
   <h3 class="section-title">خدمات تانية</h3>
   <div class="item" onclick="selectService('فحص بالكمبيوتر')"><div><b>💻 فحص بالكمبيوتر</b><small>فحص كمبيوتر كامل للسيارة وتقرير</small></div><span class="price">احجز</span></div>
-  <div class="item" onclick="selectService('تلميع السيارة')"><div><b>✨ تلميع السيارة</b><small>تلميع بودي وفوانيس</small></div><span class="price">احجز</span></div>
 </div>
 
 <div id="booking" class="screen">
@@ -108,8 +112,10 @@ a{color:#fff;text-decoration:none}
     <option>غسيل كيماوي كامل - فرش قماش 2500 ج</option>
     <option>غسيل كيماوي كامل - فرش جلد 1800 ج</option>
     <option>غسيل عفشة مياه فقط - 100 ج</option>
+    <option>تلميع 3 مراحل - 4000 ج</option>
+    <option>تلميع مرحلتين - 3000 ج</option>
+    <option>تلميع مرحلة واحدة بولش - 2500 ج</option>
     <option>فحص بالكمبيوتر</option>
-    <option>تلميع السيارة</option>
   </select>
   <label>الفرع</label><select><option>دمياط الجديدة - شارع 13 (أبو الخير) أمام سوبر ماركت المغارة</option></select>
   <label>اسمك</label><input id="name" placeholder="اكتب اسمك">
